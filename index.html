@@ -354,7 +354,7 @@ route();
 fetch("data.json?" + Date.now())
   .then(r => r.json())
   .then(d => { renderAds(d.ads || []); renderMedia(d.res || []); renderVideos(d.videos || []); renderActs(d.activities || []); })
-  .catch(() => ["#ads", "#tab-media", "#acts"].forEach(s => $(s).append(empty("تعذّر تحميل البيانات (data.json)"))));
+  .catch(() => ["#ads", "#tab-media", "#acts"].forEach(s => $(s).append(empty("تعذّر تحميل البيانات: ملف data.json غير موجود. تأكد أن Settings ← Pages ← Source مضبوط على GitHub Actions، وأن تبويب Actions يُظهر علامة ✓ خضراء."))));
 </script>
 </body>
 </html>

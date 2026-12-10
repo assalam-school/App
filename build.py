@@ -5,16 +5,31 @@ import os, re, json, datetime, urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNEL_ID = "UCi66WnTNfpYteCBGfhta0yg"
-ADS_DIR, RES_DIR, ACT_DIR = "Ads", "Res", "Activities"
 IMG = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
 
 
+def find_dir(name):
+    """يجد المجلد مهما كانت حالة الأحرف (Ads / ads / ADS)"""
+    for d in os.listdir("."):
+        if os.path.isdir(d) and d.lower() == name.lower():
+            return d
+    print(f"⚠️ المجلد {name} غير موجود في جذر المستودع")
+    return name
+
+
+ADS_DIR, RES_DIR, ACT_DIR = find_dir("Ads"), find_dir("Res"), find_dir("Activities")
+
+
 def read_text(path):
-    try:
-        with open(path, encoding="utf-8-sig") as f:
-            return f.read().strip()
-    except Exception:
-        return ""
+    # يدعم ملفات المفكرة بترميز UTF-8 أو الترميز العربي القديم (ANSI)
+    for enc in ("utf-8-sig", "cp1256"):
+        try:
+            with open(path, encoding=enc) as f:
+                return f.read().strip()
+        except Exception:
+            pass
+    print("⚠️ تعذّرت قراءة", path)
+    return ""
 
 
 def numbered(folder, prefix, exts):
@@ -22,10 +37,11 @@ def numbered(folder, prefix, exts):
     out = {}
     if not os.path.isdir(folder):
         return out
-    pat = re.compile(r"^" + prefix + r"\s*\(\s*(\d+)\s*\)\s*(\.[A-Za-z0-9]+)$", re.I)
+    # يقبل: Ad(1).png  ad (1).PNG  Text(1).txt.txt (امتداد مكرر من ويندوز)
+    pat = re.compile(r"^" + prefix + r"\s*\(\s*(\d+)\s*\)\s*((?:\.[A-Za-z0-9]+)+)$", re.I)
     for f in os.listdir(folder):
-        m = pat.match(f)
-        if m and m.group(2).lower() in exts:
+        m = pat.match(f.strip())
+        if m and "." + m.group(2).lower().split(".")[-1] in exts:
             out[int(m.group(1))] = f
     return out
 
@@ -103,5 +119,11 @@ if __name__ == "__main__":
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
+    print("الملفات الموجودة:")
+    for d in (ADS_DIR, RES_DIR, ACT_DIR):
+        if os.path.isdir(d):
+            for root, _, files in os.walk(d):
+                for f in files:
+                    print("  ", os.path.join(root, f))
     print(f"ads={len(data['ads'])} res={len(data['res'])} "
           f"activities={len(data['activities'])} videos={len(data['videos'])}")
