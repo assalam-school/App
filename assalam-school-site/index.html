@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرسة السلام لتحفيظ القرآن الكريم وتدريس علومه</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0e4d3c; --green2:#14684f; --gold:#c8a24a; --gold-soft:#efe3c2;
+  --cream:#f8f5ee; --card:#fff; --ink:#1f2a27; --muted:#6b7a75; --line:#e6dfcf;
+  --radius:16px; --shadow:0 2px 14px rgba(14,77,60,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal",sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ===== الترويسة ===== */
+header{
+  position:sticky;top:0;z-index:50;color:#fff;
+  background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.16'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E");
+  border-bottom:3px solid var(--gold);
+}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:24px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;border:2px solid var(--gold)}
+.brand h1{font-family:"Amiri",serif;font-size:1.45rem;line-height:1.2}
+.brand small{display:block;font-size:.82rem;color:var(--gold-soft);font-weight:400}
+nav{display:flex;gap:4px;margin-inline-start:auto}
+nav a{padding:8px 16px;border-radius:999px;font-weight:500;transition:.2s;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1)}
+nav a.active{background:var(--gold);color:var(--green)}
+nav a .ext{font-size:.75em;opacity:.8;margin-inline-start:4px}
+.contact-btn{
+  background:#fff;color:var(--green);font-weight:700;padding:9px 18px;border-radius:999px;
+  display:flex;align-items:center;gap:8px;flex-shrink:0;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.15)
+}
+.contact-btn:hover{background:var(--gold-soft)}
+.contact-btn svg{width:18px;height:18px}
+
+/* ===== المحتوى ===== */
+main{flex:1;max-width:1180px;width:100%;margin:auto;padding:32px 20px 60px}
+.page{display:none;animation:fade .3s}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.title{font-family:"Amiri",serif;font-size:2rem;color:var(--green);text-align:center;margin-bottom:6px}
+.title + .orn{display:block;width:120px;height:14px;margin:0 auto 28px;
+  background:linear-gradient(var(--gold),var(--gold)) center/100% 2px no-repeat}
+.title + .orn::after{content:"۞";display:block;width:28px;margin:-6px auto 0;background:var(--cream);color:var(--gold);text-align:center;font-size:16px;line-height:1}
+.empty{text-align:center;color:var(--muted);padding:48px 16px;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* لوحة الإعلانات */
+.ads{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:24px}
+.ad{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.ad img{width:100%;height:auto;cursor:zoom-in}
+.ad p{padding:16px 22px;white-space:pre-line;font-size:1.05rem}
+.ad p:empty{display:none}
+
+/* تبويبات المكتبة */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.tabs button{padding:9px 26px;border-radius:999px;border:1.5px solid var(--green);color:var(--green);font-weight:700;transition:.2s}
+.tabs button.active{background:var(--green);color:#fff}
+
+/* الوسائط */
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.folder{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);text-align:start;transition:.2s}
+.folder:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(14,77,60,.14)}
+.folder .cover{aspect-ratio:4/3;background:var(--gold-soft) center/cover no-repeat}
+.folder div.info{padding:12px 16px}
+.folder b{display:block;color:var(--green);font-size:1.08rem}
+.folder span{font-size:.85rem;color:var(--muted)}
+.gallery-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.gallery-head h3{font-family:"Amiri",serif;font-size:1.5rem;color:var(--green)}
+.back{padding:6px 16px;border-radius:999px;background:var(--green);color:#fff;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in;background:var(--gold-soft);transition:.2s}
+.grid img:hover{opacity:.88}
+
+/* الفيديو */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.video{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.video .frame{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer}
+.video .frame::after{content:"";position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;
+  background:rgba(14,77,60,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/26px no-repeat;transition:.2s}
+.video .frame:hover::after{background-color:var(--gold)}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video .meta{padding:12px 16px}
+.video h4{font-size:1rem;font-weight:700;line-height:1.6}
+.video time{font-size:.82rem;color:var(--muted)}
+.channel-link{display:table;margin:28px auto 0;padding:10px 26px;border-radius:999px;background:var(--green);color:#fff;font-weight:700}
+
+/* الأنشطة */
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.act{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:.2s;text-align:center}
+.act:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 22px rgba(14,77,60,.14)}
+.act img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px}
+.act b{color:var(--green);font-size:.98rem;line-height:1.5}
+
+/* نافذة التواصل */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(10,30,24,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex;animation:fade .2s}
+.modal{background:var(--card);border-radius:20px;width:100%;max-width:400px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-head{background:var(--green);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold)}
+.modal-head h3{font-family:"Amiri",serif;font-size:1.4rem}
+.x{width:34px;height:34px;border-radius:50%;font-size:1.4rem;line-height:1;background:rgba(255,255,255,.12)}
+.x:hover{background:rgba(255,255,255,.25)}
+.links{padding:14px;display:flex;flex-direction:column;gap:8px}
+.links a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);transition:.2s}
+.links a:hover{background:var(--cream);border-color:var(--gold)}
+.links .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.links .ic svg{width:22px;height:22px}
+.links b{display:block;font-size:.98rem}
+.links span{font-size:.85rem;color:var(--muted);direction:ltr;display:inline-block}
+
+/* عارض الصور */
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;border-radius:8px}
+.lb-btn{position:absolute;color:#fff;font-size:2rem;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1)}
+.lb-btn:hover{background:rgba(255,255,255,.22)}
+.lb-close{top:16px;left:16px}
+.lb-prev{right:16px;top:50%;translate:0 -50%}
+.lb-next{left:16px;top:50%;translate:0 -50%}
+
+footer{text-align:center;padding:22px;color:var(--gold-soft);background:var(--green);font-size:.88rem}
+
+/* الجوال */
+@media (max-width:820px){
+  .bar{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .brand{flex-shrink:1;min-width:0;gap:8px}
+  .brand img{width:42px;height:42px}
+  .brand h1{font-size:1.05rem}
+  .brand small{font-size:.66rem}
+  .contact-btn{margin-inline-start:auto;padding:7px 12px;font-size:.85rem}
+  .contact-btn svg{display:none}
+  nav{order:3;width:100%;margin:0;overflow-x:auto;justify-content:space-between;scrollbar-width:none}
+  nav a{padding:6px 12px;font-size:.92rem}
+  main{padding:24px 14px 48px}
+  .title{font-size:1.6rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .acts{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#home">
+      <img src="logo.png" alt="شعار مدرسة السلام" onerror="this.style.display='none'">
+      <h1>مدرسة السلام<small>لتحفيظ القرآن الكريم وتدريس علومه</small></h1>
+    </a>
+    <nav>
+      <a href="#home" data-link="home">الرئيسية</a>
+      <a href="#library" data-link="library">المكتبة</a>
+      <a href="#activities" data-link="activities">الأنشطة</a>
+      <a id="rasd" target="_blank" rel="noopener">رصد الطلاب<span class="ext">↗</span></a>
+    </nav>
+    <button class="contact-btn" id="openContact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      تواصل معنا
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- الرئيسية: لوحة الإعلانات -->
+  <section class="page" id="page-home">
+    <h2 class="title">لوحة الإعلانات</h2><span class="orn"></span>
+    <div class="ads" id="ads"></div>
+  </section>
+
+  <!-- المكتبة -->
+  <section class="page" id="page-library">
+    <h2 class="title">المكتبة</h2><span class="orn"></span>
+    <div class="tabs">
+      <button data-tab="media" class="active">الوسائط</button>
+      <button data-tab="videos">مقاطع الفيديو</button>
+    </div>
+    <div id="tab-media"></div>
+    <div id="tab-videos" hidden></div>
+  </section>
+
+  <!-- الأنشطة -->
+  <section class="page" id="page-activities">
+    <h2 class="title">الأنشطة</h2><span class="orn"></span>
+    <div class="acts" id="acts"></div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> مدرسة السلام لتحفيظ القرآن الكريم وتدريس علومه</footer>
+
+<!-- نافذة التواصل -->
+<div class="overlay" id="contact">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>تواصل معنا</h3><button class="x" data-close>×</button></div>
+    <div class="links" id="links"></div>
+  </div>
+</div>
+
+<!-- عارض الصور -->
+<div class="lightbox" id="lb">
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-close" data-lb="close">×</button>
+  <button class="lb-btn lb-prev" data-lb="prev">›</button>
+  <button class="lb-btn lb-next" data-lb="next">‹</button>
+</div>
+
+<script>
+/* ===== الإعدادات ===== */
+const CONFIG = {
+  rasd:      "https://claude.ai/artifact/EzWr5dug5GjHJz5VgLVVw1",
+  email:     "assalamschool.om@gmail.com",
+  whatsapp:  "96899474211",
+  instagram: "https://www.instagram.com/assalam.om/",
+  youtube:   "https://www.youtube.com/channel/UCi66WnTNfpYteCBGfhta0yg"
+};
+
+const $ = s => document.querySelector(s);
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+function el(tag, props = {}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)){
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => c && e.append(c));
+  return e;
+}
+const empty = msg => el("div", {class: "empty", text: msg});
+
+/* ===== التنقل ===== */
+function route(){
+  const page = ["home", "library", "activities"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.id === "page-" + page));
+  document.querySelectorAll("nav a[data-link]").forEach(a => a.classList.toggle("active", a.dataset.link === page));
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+$("#rasd").href = CONFIG.rasd;
+$("#year").textContent = new Date().getFullYear();
+
+/* ===== تبويبات المكتبة ===== */
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
+  $("#tab-media").hidden = b.dataset.tab !== "media";
+  $("#tab-videos").hidden = b.dataset.tab !== "videos";
+});
+
+/* ===== عارض الصور ===== */
+let lbList = [], lbIdx = 0;
+function openLB(list, i){ lbList = list; lbIdx = i; showLB(); $("#lb").classList.add("show"); }
+function showLB(){
+  $("#lbImg").src = enc(lbList[lbIdx]);
+  const many = lbList.length > 1;
+  $(".lb-prev").style.display = $(".lb-next").style.display = many ? "" : "none";
+}
+function stepLB(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLB(); }
+$("#lb").onclick = e => {
+  const a = e.target.dataset.lb;
+  if (a === "next") stepLB(1); else if (a === "prev") stepLB(-1);
+  else if (a === "close" || e.target.id === "lb") $("#lb").classList.remove("show");
+};
+
+/* ===== نافذة التواصل ===== */
+const ICONS = {
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  wa:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.7L0 24l6.4-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>',
+  yt:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+  ig:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
+};
+const contacts = [
+  {name: "البريد الإلكتروني", value: CONFIG.email, href: "mailto:" + CONFIG.email, icon: "mail", color: "#0e4d3c"},
+  {name: "واتساب", value: "+968 " + CONFIG.whatsapp.slice(3, 7) + " " + CONFIG.whatsapp.slice(7), href: "https://wa.me/" + CONFIG.whatsapp, icon: "wa", color: "#25D366"},
+  {name: "يوتيوب", value: "مدرسة السلام", href: CONFIG.youtube, icon: "yt", color: "#FF0000"},
+  {name: "إنستغرام", value: "@assalam.om", href: CONFIG.instagram, icon: "ig", color: "#d6249f"}
+];
+contacts.forEach(c => {
+  const ic = el("div", {class: "ic", style: "background:" + c.color}); ic.innerHTML = ICONS[c.icon];
+  $("#links").append(el("a", {href: c.href, target: "_blank", rel: "noopener"}, ic,
+    el("div", {}, el("b", {text: c.name}), el("span", {text: c.value}))));
+});
+$("#openContact").onclick = () => $("#contact").classList.add("show");
+$("#contact").onclick = e => { if (e.target.id === "contact" || "close" in e.target.dataset) $("#contact").classList.remove("show"); };
+addEventListener("keydown", e => {
+  if (e.key === "Escape"){ $("#contact").classList.remove("show"); $("#lb").classList.remove("show"); }
+  if ($("#lb").classList.contains("show")){ if (e.key === "ArrowLeft") stepLB(1); if (e.key === "ArrowRight") stepLB(-1); }
+});
+
+/* ===== عرض البيانات ===== */
+function renderAds(ads){
+  const box = $("#ads");
+  if (!ads.length) return box.append(empty("لا توجد إعلانات حالياً"));
+  const imgs = ads.filter(a => a.img).map(a => a.img);
+  ads.forEach(a => box.append(el("article", {class: "ad"},
+    a.img && el("img", {src: enc(a.img), alt: "إعلان", loading: "lazy", onclick: () => openLB(imgs, imgs.indexOf(a.img))}),
+    el("p", {text: a.text}))));
+}
+
+function renderMedia(res){
+  const box = $("#tab-media");
+  box.innerHTML = "";
+  if (!res.length) return box.append(empty("لا توجد وسائط حالياً"));
+  const grid = el("div", {class: "folders"});
+  res.forEach(s => grid.append(el("button", {class: "folder", onclick: () => openFolder(s, res)},
+    el("div", {class: "cover", style: `background-image:url("${enc(s.images[0])}")`}),
+    el("div", {class: "info"}, el("b", {text: s.name}), el("span", {text: s.images.length + " صورة"})))));
+  box.append(grid);
+}
+function openFolder(s, res){
+  const box = $("#tab-media");
+  box.innerHTML = "";
+  box.append(
+    el("div", {class: "gallery-head"}, el("button", {class: "back", text: "→ الأقسام", onclick: () => renderMedia(res)}), el("h3", {text: s.name})),
+    el("div", {class: "grid"}, s.images.map((src, i) => el("img", {src: enc(src), loading: "lazy", alt: s.name, onclick: () => openLB(s.images, i)}))));
+  box.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function renderVideos(videos){
+  const box = $("#tab-videos");
+  if (!videos.length) box.append(empty("لا توجد مقاطع حالياً"));
+  else {
+    const grid = el("div", {class: "videos"});
+    videos.forEach(v => {
+      const frame = el("div", {class: "frame", style: `background-image:url("https://i.ytimg.com/vi/${v.id}/hqdefault.jpg")`, title: "تشغيل"});
+      frame.onclick = () => frame.replaceWith(el("iframe", {
+        src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`,
+        allow: "autoplay; encrypted-media; picture-in-picture", allowfullscreen: ""}));
+      const d = v.date ? new Date(v.date).toLocaleDateString("ar-OM", {year: "numeric", month: "long", day: "numeric"}) : "";
+      grid.append(el("div", {class: "video"}, frame, el("div", {class: "meta"}, el("h4", {text: v.title}), el("time", {text: d}))));
+    });
+    box.append(grid);
+  }
+  box.append(el("a", {class: "channel-link", href: CONFIG.youtube, target: "_blank", rel: "noopener", text: "زيارة قناة المدرسة على يوتيوب"}));
+}
+
+function renderActs(acts){
+  const box = $("#acts");
+  if (!acts.length){ box.style.display = "block"; return box.append(empty("لا توجد أنشطة حالياً")); }
+  acts.forEach(a => box.append(el("a", {class: "act", href: a.url || "#", target: a.url ? "_blank" : "", rel: "noopener"},
+    el("img", {src: enc(a.icon), alt: a.title || "نشاط", loading: "lazy"}),
+    a.title && el("b", {text: a.title}))));
+}
+
+route();
+fetch("data.json?" + Date.now())
+  .then(r => r.json())
+  .then(d => { renderAds(d.ads || []); renderMedia(d.res || []); renderVideos(d.videos || []); renderActs(d.activities || []); })
+  .catch(() => ["#ads", "#tab-media", "#acts"].forEach(s => $(s).append(empty("تعذّر تحميل البيانات (data.json)"))));
+</script>
+</body>
+</html>
