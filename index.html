@@ -219,7 +219,10 @@ const CONFIG = {
   email:     "assalamschool.om@gmail.com",
   whatsapp:  "96899474211",
   instagram: "https://www.instagram.com/assalam.om/",
-  youtube:   "https://www.youtube.com/channel/UCi66WnTNfpYteCBGfhta0yg"
+  youtube:   "https://www.youtube.com/channel/UCi66WnTNfpYteCBGfhta0yg",
+  channelId: "UCi66WnTNfpYteCBGfhta0yg",
+  repo:      "",      // اتركه فارغاً ليُكتشف تلقائياً من رابط github.io، أو اكتبه هكذا: "username/repo"
+  branch:    "main"   // اسم الفرع (main أو master)
 };
 
 const $ = s => document.querySelector(s);
@@ -326,8 +329,12 @@ function openFolder(s, res){
 
 function renderVideos(videos){
   const box = $("#tab-videos");
-  if (!videos.length) box.append(empty("لا توجد مقاطع حالياً"));
-  else {
+  if (!videos.length){
+    // بديل احتياطي: قائمة تشغيل كل فيديوهات القناة
+    box.append(el("div", {class: "video", style: "max-width:860px;margin:auto"},
+      el("iframe", {src: "https://www.youtube-nocookie.com/embed/videoseries?list=UU" + CONFIG.channelId.slice(2),
+        allow: "encrypted-media; picture-in-picture", allowfullscreen: ""})));
+  } else {
     const grid = el("div", {class: "videos"});
     videos.forEach(v => {
       const frame = el("div", {class: "frame", style: `background-image:url("https://i.ytimg.com/vi/${v.id}/hqdefault.jpg")`, title: "تشغيل"});
@@ -350,11 +357,87 @@ function renderActs(acts){
     a.title && el("b", {text: a.title}))));
 }
 
+/* ===== قراءة الملفات مباشرة من المستودع (بدون data.json) ===== */
+const IMG = /\.(png|jpe?g|webp|gif|svg)$/i;
+const natural = (a, b) => a.localeCompare(b, "ar", {numeric: true});
+
+function repoName(){
+  if (CONFIG.repo) return CONFIG.repo;
+  const h = location.hostname;
+  if (!h.endsWith(".github.io")) return "";
+  const owner = h.split(".")[0], first = location.pathname.split("/")[1];
+  return owner + "/" + (first && !first.includes(".") ? first : h);
+}
+
+async function listFiles(){
+  const repo = repoName(), key = "files:" + repo;
+  try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.t < 10 * 60e3) return c.f; } catch (e) {}
+  let files = null;
+  try { // المصدر الأول: GitHub API
+    const r = await fetch(`https://api.github.com/repos/${repo}/git/trees/${CONFIG.branch}?recursive=1`);
+    if (r.ok) files = (await r.json()).tree.filter(t => t.type === "blob").map(t => t.path);
+  } catch (e) {}
+  if (!files){ // احتياطي: jsDelivr
+    const r = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${repo}@${CONFIG.branch}?structure=flat`);
+    if (!r.ok) throw new Error("list");
+    files = (await r.json()).files.map(f => f.name.replace(/^\//, ""));
+  }
+  try { localStorage.setItem(key, JSON.stringify({t: Date.now(), f: files})); } catch (e) {}
+  return files;
+}
+
+async function readText(path){
+  try {
+    const buf = await (await fetch(enc(path) + "?" + Date.now())).arrayBuffer();
+    let t; try { t = new TextDecoder("utf-8", {fatal: true}).decode(buf); } catch (e) { t = new TextDecoder("windows-1256").decode(buf); }
+    return t.replace(/^﻿/, "").trim();
+  } catch (e) { return ""; }
+}
+
+// يجمع ملفات prefix(xx).ext داخل مجلد → {رقم: المسار}  (يقبل اختلاف حالة الأحرف والامتداد المكرر)
+function numbered(files, dir, prefix, extRe){
+  const out = {}, re = new RegExp("^" + prefix + "\\s*\\(\\s*(\\d+)\\s*\\)\\s*((?:\\.[a-z0-9]+)+)$", "i");
+  files.forEach(p => {
+    const parts = p.split("/");
+    if (parts.length !== 2 || parts[0].toLowerCase() !== dir) return;
+    const m = parts[1].trim().match(re);
+    if (m && extRe.test("." + m[2].split(".").pop())) out[+m[1]] = p;
+  });
+  return out;
+}
+
+async function load(){
+  const files = await listFiles();
+
+  // الإعلانات: تنازلي حسب الرقم
+  const ai = numbered(files, "ads", "ad", IMG), at = numbered(files, "ads", "text", /\.txt$/i);
+  const nums = [...new Set([...Object.keys(ai), ...Object.keys(at)].map(Number))].sort((a, b) => b - a);
+  const texts = await Promise.all(nums.map(n => at[n] ? readText(at[n]) : ""));
+  renderAds(nums.map((n, i) => ({img: ai[n] || "", text: texts[i]})));
+
+  // الوسائط: كل مجلد داخل Res قسم
+  const groups = {};
+  files.forEach(p => { const s = p.split("/"); if (s.length === 3 && s[0].toLowerCase() === "res" && IMG.test(s[2])) (groups[s[1]] ||= []).push(p); });
+  renderMedia(Object.keys(groups).sort(natural).map(name => ({name, images: groups[name].sort(natural)})));
+
+  // الأنشطة: Icon(xx) + Url(xx).txt  (السطر الأول رابط، الثاني اسم اختياري)
+  const ii = numbered(files, "activities", "icon", IMG), iu = numbered(files, "activities", "url", /\.txt$/i);
+  const an = Object.keys(ii).map(Number).sort((a, b) => a - b);
+  const urls = await Promise.all(an.map(n => iu[n] ? readText(iu[n]) : ""));
+  renderActs(an.map((n, i) => { const l = urls[i].split(/\r?\n/); return {icon: ii[n], url: (l[0] || "").trim(), title: (l[1] || "").trim()}; }));
+}
+
+async function loadVideos(){
+  try {
+    const feed = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CONFIG.channelId;
+    const j = await (await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed))).json();
+    renderVideos((j.items || []).map(v => ({id: (v.link.match(/v=([\w-]+)/) || [])[1], title: v.title, date: v.pubDate.replace(" ", "T") + "Z"})).filter(v => v.id));
+  } catch (e) { renderVideos([]); }
+}
+
 route();
-fetch("data.json?" + Date.now())
-  .then(r => r.json())
-  .then(d => { renderAds(d.ads || []); renderMedia(d.res || []); renderVideos(d.videos || []); renderActs(d.activities || []); })
-  .catch(() => ["#ads", "#tab-media", "#acts"].forEach(s => $(s).append(empty("تعذّر تحميل البيانات: ملف data.json غير موجود. تأكد أن Settings ← Pages ← Source مضبوط على GitHub Actions، وأن تبويب Actions يُظهر علامة ✓ خضراء."))));
+load().catch(() => ["#ads", "#tab-media", "#acts"].forEach(s => $(s).append(empty("تعذّر قراءة ملفات المستودع. تأكد أن المستودع عام (Public) وأن اسم الفرع في الإعدادات صحيح."))));
+loadVideos();
 </script>
 </body>
 </html>
