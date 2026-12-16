@@ -354,7 +354,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;backgrou
           <span id="ayahRef"></span>
           <div class="ayah-btns">
             <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <button class="round" id="playBtn" aria-label="استماع للتلاوة" title="تلاوة الشيخ مشاري العفاسي"></button>
+            <button class="round" id="playBtn" aria-label="استماع للتلاوة" title="تلاوة الشيخ ياسر الدوسري"></button>
             <button class="round ghost" id="nextAyah" aria-label="آية أخرى" title="آية أخرى" data-ic="shuffle"></button>
           </div>
         </div>
@@ -430,10 +430,12 @@ const CONFIG = {
   channelId:   "UCi66WnTNfpYteCBGfhta0yg",
   repo:        "",     // اتركه فارغاً ليُكتشف تلقائياً من رابط github.io، أو اكتبه هكذا: "username/repo"
   branch:      "main", // اسم الفرع (main أو master)
-  hijriOffset: 0       // تصحيح التاريخ الهجري بالأيام إن اختلف عن تقويم عُمان (مثلاً 1 أو -1)
+  hijriOffset: 0,      // تصحيح التاريخ الهجري بالأيام إن اختلف عن تقويم عُمان (مثلاً 1 أو -1)
+  reciter:     "Yasser_Ad-Dussary_128kbps",   // مجلد القارئ في everyayah.com/data
+  reciterName: "ياسر الدوسري"
 };
 
-// آيات عن القرآن والعلم تتناوب يومياً (رقم السورة:رقم الآية). النص والتلاوة تُجلب من api.alquran.cloud
+// آيات عن القرآن والعلم تتناوب يومياً (رقم السورة:رقم الآية). النص من api.alquran.cloud والتلاوة من everyayah.com
 const AYAT = ["54:17","20:114","17:9","38:29","15:9","73:4","35:29","13:28","47:24","2:2","10:57",
               "17:82","29:49","59:21","12:2","7:204","55:2","96:5","39:9","2:121","50:45"];
 
@@ -713,11 +715,12 @@ const dayNo = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 8
 let ayahIdx = dayNo % AYAT.length, audio = null;
 async function getAyah(ref){
   const c = store.get("ayah:" + ref); if (c) return c;
-  const j = await (await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/editions/quran-uthmani,ar.alafasy`)).json();
-  const [t, a] = j.data;
-  const v = {text: t.text, surah: t.surah.name, n: t.numberInSurah, audio: a.audio};
+  const t = (await (await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/quran-uthmani`)).json()).data;
+  const v = {text: t.text, surah: t.surah.name, n: t.numberInSurah};
   store.set("ayah:" + ref, v); return v;
 }
+// ملف تلاوة الآية: everyayah.com/data/<مجلد القارئ>/SSSAAA.mp3
+const ayahAudio = ref => { const [s, a] = ref.split(":"); return `https://everyayah.com/data/${CONFIG.reciter}/${s.padStart(3, "0")}${a.padStart(3, "0")}.mp3`; };
 function setPlaying(on){ $("#playBtn").innerHTML = on ? ICON.pause : ICON.play; $("#ayah").classList.toggle("playing", on); }
 function stopAudio(){ if (audio){ audio.pause(); audio = null; } setPlaying(false); }
 async function showAyah(idx, swap){
@@ -728,8 +731,7 @@ async function showAyah(idx, swap){
     const v = await getAyah(AYAT[idx]);
     $("#ayahText").textContent = "﴿" + v.text + "﴾";
     $("#ayahRef").textContent = v.surah + " · الآية " + num(v.n);
-    box.dataset.audio = v.audio || "";
-    $("#playBtn").hidden = !v.audio;
+    box.dataset.audio = ayahAudio(AYAT[idx]);
   } catch (e){ if (!$("#ayahRef").textContent) box.hidden = true; }
   box.classList.remove("swap", "loading");
 }
@@ -744,6 +746,7 @@ $("#nextAyah").onclick = () => {
   ayahIdx = n; showAyah(n, true);
 };
 setPlaying(false);
+$("#playBtn").title = $("#playBtn").ariaLabel = "استماع للتلاوة بصوت الشيخ " + CONFIG.reciterName;
 
 /* ================= نافذة التواصل ================= */
 const contacts = [
